@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 export type CopyStatus = 'idle' | 'copied' | 'failed';
 
 const RESET_DELAY_MS = 2500;
+
+/** Copies text to the clipboard and reports the result for a short while. */
 export function useCopyToClipboard() {
   const [status, setStatus] = useState<CopyStatus>('idle');
   const timerRef = useRef<number | undefined>(undefined);

@@ -1,50 +1,62 @@
+import { RSVP_LIMITS } from '@/lib/constants';
+import type { FieldErrors, Person } from '@/hooks/rsvp/types';
 import Field from './Field';
-import type { Person } from '@/hooks/rsvp/types';
+import FormButton from './FormButton';
+import StepFrame from './StepFrame';
 
 interface StepCompanionFormProps {
-  draft: Person;
+  person: Person;
   index: number;
   total: number;
+  errors: FieldErrors;
   onChange: (field: keyof Person, value: string) => void;
-  onSubmit: () => void;
+  onNext: () => void;
+  onBack: () => void;
 }
 
 export default function StepCompanionForm({
-  draft,
+  person,
   index,
   total,
+  errors,
   onChange,
-  onSubmit,
+  onNext,
+  onBack,
 }: StepCompanionFormProps) {
+  const isLast = index === total - 1;
+
   return (
-    <div>
-      <p className="text-center text-xs text-muted">
-        Acompanhante {index + 1} de {total}
-      </p>
-      <p className="mb-5 text-center font-display text-2xl italic text-ink">
-        Dados do acompanhante
-      </p>
-
-      <Field
-        label="Nome completo"
-        value={draft.name}
-        onChange={(value) => onChange('name', value)}
-        placeholder="Nome do acompanhante"
-      />
-      <Field
-        label="Observação (alergia, restrição...)"
-        value={draft.note}
-        onChange={(value) => onChange('note', value)}
-        placeholder="Opcional"
-        multiline
-      />
-
-      <button
-        onClick={onSubmit}
-        className="w-full rounded-full bg-accent py-3.5 text-xs uppercase tracking-wide text-white"
-      >
-        Próximo
-      </button>
-    </div>
+    <StepFrame
+      stage={2}
+      title={`Acompanhante ${index + 1} de ${total}`}
+      subtitle="Nome e, se houver, alguma restrição alimentar."
+      footer={
+        <>
+          <FormButton onClick={onNext}>{isLast ? 'Revisar' : 'Próximo'}</FormButton>
+          <FormButton variant="text" onClick={onBack}>
+            Voltar
+          </FormButton>
+        </>
+      }
+    >
+      <div className="grid gap-x-10 lg:grid-cols-2">
+        <Field
+          label="Nome completo"
+          value={person.name}
+          error={errors.name}
+          placeholder="Nome do acompanhante"
+          maxLength={RSVP_LIMITS.maxNameLength}
+          onChange={(value) => onChange('name', value)}
+        />
+        <Field
+          label="Observação (alergia, restrição…)"
+          multiline
+          value={person.note}
+          placeholder="Opcional"
+          maxLength={RSVP_LIMITS.maxNoteLength}
+          onChange={(value) => onChange('note', value)}
+        />
+      </div>
+    </StepFrame>
   );
 }

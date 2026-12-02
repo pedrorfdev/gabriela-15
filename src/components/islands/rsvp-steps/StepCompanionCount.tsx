@@ -1,46 +1,63 @@
+import { IconTicket } from '@tabler/icons-react';
+import FormButton from './FormButton';
+import StepFrame from './StepFrame';
+
 interface StepCompanionCountProps {
   count: number;
+  maxCount: number;
   onIncrement: () => void;
   onDecrement: () => void;
   onContinue: () => void;
+  onBack: () => void;
 }
+
+const ROUND_BUTTON =
+  'size-14 rounded-full bg-brand/10 text-3xl text-accent transition-colors hover:bg-brand/20 disabled:opacity-40';
 
 export default function StepCompanionCount({
   count,
+  maxCount,
   onIncrement,
   onDecrement,
   onContinue,
+  onBack,
 }: StepCompanionCountProps) {
-  return (
-    <div className="text-center">
-      <p className="mb-5 font-display text-2xl italic text-ink">Vem alguém com você?</p>
+  const total = count + 1;
 
-      <div className="mb-2 flex items-center justify-center gap-6">
-        <button
-          onClick={onDecrement}
-          aria-label="Diminuir"
-          className="h-9 w-9 rounded-full bg-accent/10 text-accent"
-        >
+  return (
+    <StepFrame
+      stage={2}
+      title="Vem alguém com você?"
+      subtitle="Cada pessoa leva um ingresso. Conte quantos acompanhantes vêm."
+      footer={
+        <>
+          <FormButton onClick={onContinue}>Continuar</FormButton>
+          <FormButton variant="text" onClick={onBack}>
+            Voltar
+          </FormButton>
+        </>
+      }
+    >
+      <div className="mb-6 flex items-center gap-8">
+        <button type="button" aria-label="Diminuir" className={ROUND_BUTTON} disabled={count === 0} onClick={onDecrement}>
           −
         </button>
-        <span className="min-w-[40px] font-display text-3xl text-accent">{count}</span>
-        <button
-          onClick={onIncrement}
-          aria-label="Aumentar"
-          className="h-9 w-9 rounded-full bg-accent/10 text-accent"
-        >
+        <span className="min-w-16 text-center font-display text-7xl text-brand" aria-live="polite">
+          {count}
+        </span>
+        <button type="button" aria-label="Aumentar" className={ROUND_BUTTON} disabled={count >= maxCount} onClick={onIncrement}>
           +
         </button>
       </div>
 
-      <p className="mb-6 text-xs text-muted">acompanhantes</p>
-
-      <button
-        onClick={onContinue}
-        className="w-full rounded-full bg-accent py-3.5 text-xs uppercase tracking-wide text-white"
-      >
-        Continuar
-      </button>
-    </div>
+      <div className="flex flex-wrap items-center gap-2" aria-hidden="true">
+        {Array.from({ length: total }, (_, index) => (
+          <IconTicket key={index} size={34} className={index === 0 ? 'text-brand' : 'text-soft'} />
+        ))}
+      </div>
+      <p className="mb-8 mt-3 text-sm text-muted">
+        você + {count} = {total} {total === 1 ? 'ingresso' : 'ingressos'}
+      </p>
+    </StepFrame>
   );
 }

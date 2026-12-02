@@ -1,77 +1,50 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { eventConfig } from '@/data/event';
+import { getStubInfo } from '@/hooks/rsvp/stubInfo';
+import { useIsPastDeadline } from '@/hooks/rsvp/useIsPastDeadline';
 import { useRsvpWizard } from '@/hooks/rsvp/useRsvpWizard';
-import { fadeIn } from '@/lib/motion';
-import ProgressDots from './rsvp-steps/ProgressDots';
-import StepPersonalInfo from './rsvp-steps/StepPersonalInfo';
-import StepCompanionCount from './rsvp-steps/StepCompanionCount';
-import StepCompanionForm from './rsvp-steps/StepCompanionForm';
-import StepReview from './rsvp-steps/StepReview';
-import StepDeclined from './rsvp-steps/StepDeclined';
+import { fadeInUp } from '@/lib/motion';
+import CurrentStep from './rsvp-steps/CurrentStep';
+import RsvpClosed from './rsvp-steps/RsvpClosed';
+import TicketShell from './rsvp-steps/TicketShell';
 
 export default function RsvpWizard() {
+  const isClosed = useIsPastDeadline(eventConfig.rsvpDeadline.iso);
   const wizard = useRsvpWizard();
+  const shellRef = useRef<HTMLDivElement>(null);
 
-  // TODO: wire this up to sheetsApi.ts once the Apps Script backend is built.
-  function handleFinalSubmit() {
-    console.log('RSVP submitted', {
-      personal: wizard.personal,
-      companions: wizard.companions,
-    });
-  }
+  // On small screens the ticket is taller than the viewport. When the screen
+  // changes and its top has scrolled away, bring it back into view.
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (shell && shell.getBoundingClientRect().top < 0) {
+      shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [wizard.screen, wizard.form.companionIndex]);
+
+  if (isClosed) return <RsvpClosed />;
+
+  const { companions, companionIndex, attending } = wizard.form;
+  const stub = getStubInfo(wizard.screen, companions.length + 1, companionIndex, attending);
+  const key = wizard.screen === 'companion' ? `companion-${companionIndex}` : wizard.screen;
 
   return (
-    <div className="mx-auto max-w-[420px] rounded-2xl border border-black/8 bg-surface p-9">
-      <ProgressDots step={wizard.step} />
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={wizard.step}
-          variants={fadeIn}
-          initial="hidden"
-          animate="visible"
-          exit="hidden"
-          transition={{ duration: 0.25 }}
-        >
-          {wizard.step === 'personal' && (
-            <StepPersonalInfo
-              personal={wizard.personal}
-              onChange={wizard.updatePersonal}
-              onConfirmGoing={wizard.confirmGoing}
-            />
-          )}
-
-          {wizard.step === 'companionCount' && (
-            <StepCompanionCount
-              count={wizard.companionCount}
-              onIncrement={wizard.incrementCompanions}
-              onDecrement={wizard.decrementCompanions}
-              onContinue={wizard.startCompanionForms}
-            />
-          )}
-
-          {wizard.step === 'companionForm' && (
-            <StepCompanionForm
-              draft={wizard.companionDraft}
-              index={wizard.companionIndex}
-              total={wizard.companionCount}
-              onChange={wizard.updateCompanionDraft}
-              onSubmit={wizard.submitCompanionForm}
-            />
-          )}
-
-          {wizard.step === 'review' && (
-            <StepReview
-              personal={wizard.personal}
-              companions={wizard.companions}
-              onSubmit={handleFinalSubmit}
-            />
-          )}
-
-          {wizard.step === 'declined' && (
-            <StepDeclined name={wizard.personal.name} onConfirm={handleFinalSubmit} />
-          )}
-        </motion.div>
-      </AnimatePresence>
+    <div ref={shellRef}>
+      <TicketShell numeral={stub.numeral} caption={stub.caption}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={key}
+            variants={fadeInUp}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            transition={{ duration: 0.3 }}
+          >
+            <CurrentStep wizard={wizard} />
+          </motion.div>
+        </AnimatePresence>
+      </TicketShell>
     </div>
   );
 }

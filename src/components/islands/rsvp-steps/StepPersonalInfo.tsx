@@ -1,46 +1,87 @@
+import { RSVP_LIMITS } from '@/lib/constants';
+import type { FieldErrors, Holder } from '@/hooks/rsvp/types';
 import Field from './Field';
-import type { Person } from '@/hooks/rsvp/types';
+import FormButton from './FormButton';
+import StepFrame from './StepFrame';
 
 interface StepPersonalInfoProps {
-  personal: Person;
-  onChange: (field: keyof Person, value: string) => void;
-  onConfirmGoing: (isGoing: boolean) => void;
+  holder: Holder;
+  errors: FieldErrors;
+  honeypot: string;
+  onChange: (field: keyof Holder, value: string) => void;
+  onHoneypotChange: (value: string) => void;
+  onChoose: (isGoing: boolean) => void;
 }
 
-export default function StepPersonalInfo({ personal, onChange, onConfirmGoing }: StepPersonalInfoProps) {
+export default function StepPersonalInfo({
+  holder,
+  errors,
+  honeypot,
+  onChange,
+  onHoneypotChange,
+  onChoose,
+}: StepPersonalInfoProps) {
   return (
-    <div>
-      <p className="mb-5 text-center font-display text-2xl italic text-ink">Seus dados</p>
-
-      <Field
-        label="Nome completo"
-        value={personal.name}
-        onChange={(value) => onChange('name', value)}
-        placeholder="Seu nome"
-      />
-      <Field
-        label="Observação (alergia, restrição...)"
-        value={personal.note}
-        onChange={(value) => onChange('note', value)}
-        placeholder="Opcional"
-        multiline
-      />
-
-      <p className="mb-2 text-center text-xs text-muted">Você vai?</p>
-      <div className="flex gap-2.5">
-        <button
-          onClick={() => onConfirmGoing(true)}
-          className="flex-1 rounded-full border border-accent py-3 text-xs uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-white"
-        >
-          Sim, vou!
-        </button>
-        <button
-          onClick={() => onConfirmGoing(false)}
-          className="flex-1 rounded-full border border-accent py-3 text-xs uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-white"
-        >
-          Não posso
-        </button>
+    <StepFrame
+      stage={1}
+      title="Seus dados"
+      subtitle="Conta pra gente quem é você e se vem."
+      footer={
+        <>
+          <FormButton onClick={() => onChoose(true)}>Sim, vou!</FormButton>
+          <FormButton variant="outline" onClick={() => onChoose(false)}>
+            Não posso
+          </FormButton>
+        </>
+      }
+    >
+      <div className="grid gap-x-10 lg:grid-cols-2">
+        <div className="lg:col-span-2">
+          <Field
+            label="Nome completo"
+            value={holder.name}
+            error={errors.name}
+            placeholder="Seu nome"
+            maxLength={RSVP_LIMITS.maxNameLength}
+            autoComplete="name"
+            onChange={(value) => onChange('name', value)}
+          />
+        </div>
+        <Field
+          label="WhatsApp"
+          prefix="+55"
+          inputMode="tel"
+          autoComplete="tel-national"
+          value={holder.whatsapp}
+          error={errors.whatsapp}
+          hint="Só a família vê. Serve para contato e para você alterar a resposta depois."
+          placeholder="(55) 99999-9999"
+          onChange={(value) => onChange('whatsapp', value)}
+        />
+        <Field
+          label="Observação (alergia, restrição…)"
+          multiline
+          value={holder.note}
+          placeholder="Opcional"
+          maxLength={RSVP_LIMITS.maxNoteLength}
+          onChange={(value) => onChange('note', value)}
+        />
       </div>
-    </div>
+
+      {/* Honeypot: invisible to people, tempting to bots. */}
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label>
+          Não preencha este campo
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(event) => onHoneypotChange(event.target.value)}
+          />
+        </label>
+      </div>
+    </StepFrame>
   );
 }

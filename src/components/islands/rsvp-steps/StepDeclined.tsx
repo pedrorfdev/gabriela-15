@@ -1,35 +1,27 @@
-import { useState } from 'react';
+import FormButton from './FormButton';
+import StepFrame from './StepFrame';
 
 interface StepDeclinedProps {
   name: string;
   onConfirm: () => void;
+  onBack: () => void;
 }
 
-export default function StepDeclined({ name, onConfirm }: StepDeclinedProps) {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  function handleConfirm() {
-    setIsSubmitted(true);
-    onConfirm();
-  }
+export default function StepDeclined({ name, onConfirm, onBack }: StepDeclinedProps) {
+  const firstName = name.trim().split(' ')[0];
 
   return (
-    <div className="text-center">
-      <p className="mb-3 font-display text-xl italic text-ink">
-        Vamos sentir sua falta, {name}
-      </p>
-      <p className="mb-5 text-xs text-muted">obrigada por avisar com carinho</p>
-
-      {isSubmitted ? (
-        <p className="text-sm text-sage">✓ Registrado. Obrigada por avisar!</p>
-      ) : (
-        <button
-          onClick={handleConfirm}
-          className="w-full rounded-full bg-accent py-3.5 text-xs uppercase tracking-wide text-white"
-        >
-          Confirmar ausência
-        </button>
-      )}
-    </div>
+    <StepFrame
+      title={`Vamos sentir sua falta, ${firstName}`}
+      subtitle="Obrigada por avisar com carinho. Se mudar de ideia, é só enviar de novo com o mesmo WhatsApp."
+      footer={
+        <>
+          <FormButton onClick={onConfirm}>Confirmar ausência</FormButton>
+          <FormButton variant="text" onClick={onBack}>
+            Voltar
+          </FormButton>
+        </>
+      }
+    />
   );
 }

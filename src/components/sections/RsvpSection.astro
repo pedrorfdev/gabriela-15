@@ -1,33 +1,19 @@
 ---
 import RsvpWizard from '@/components/islands/RsvpWizard';
 import Flourish from '@/components/ui/Flourish.astro';
-import GhostNumeral from '@/components/ui/GhostNumeral.astro';
 import { eventConfig } from '@/data/event';
 ---
 
-<section id="rsvp" class="relative z-10 min-h-svh overflow-hidden bg-blush-band px-4 py-16 text-center sm:px-6 sm:py-20">
-  <GhostNumeral number="07" size="220px" left="50%" />
-
-  <div class="relative z-10">
-    <p class="font-display text-4xl italic text-ink sm:text-5xl">Confirme presença</p>
-    <Flourish />
-    <p class="mx-auto mb-9 max-w-sm text-xs text-muted">
-      responda até {eventConfig.rsvpDeadline.display} · sua confirmação e a dos seus
-      acompanhantes em um só lugar
-    </p>
+<section id="rsvp" class="relative flex min-h-svh flex-col justify-center bg-band px-4 py-16 sm:px-8 sm:py-24">
+  <div class="mx-auto w-full max-w-6xl">
+    <div class="mb-10 text-center sm:mb-14">
+      <h2 class="font-display text-5xl italic text-ink sm:text-6xl">Confirme presença</h2>
+      <Flourish />
+      <p class="mx-auto max-w-lg text-base text-muted sm:text-lg">
+        responda até {eventConfig.rsvpDeadline.display} · sua confirmação e a dos seus acompanhantes em um só lugar
+      </p>
+    </div>
 
     <RsvpWizard client:visible />
   </div>
 </section>
-
-<style>
-  /* The footer-curtain effect only works if the whole section fits on
-     screen. On short or narrow viewports a pinned section would hide
-     its own bottom under the footer, so it stays a normal block there. */
-  @media (min-width: 768px) and (min-height: 860px) {
-    #rsvp {
-      position: sticky;
-      top: 0;
-    }
-  }
-</style>
