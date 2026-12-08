@@ -21,6 +21,7 @@ const SIMULATED_DELAY_MS = 900;
 /**
  * Dev-only stand-in so every state can be seen without a backend.
  * Add ?rsvpSimulate=error or ?rsvpSimulate=closed to the URL to force a failure.
+ * Only used while PUBLIC_SHEETS_URL is empty.
  */
 async function simulate(payload: RsvpPayload): Promise<SubmitResult> {
   console.info('[rsvp] simulated submit', payload);
@@ -32,10 +33,17 @@ async function simulate(payload: RsvpPayload): Promise<SubmitResult> {
   return { ok: true };
 }
 
+/** What the Apps Script answers in `error`: closed is final, busy/server are temporary, the rest is a refusal. */
+function toFailure(error?: string): FailureReason {
+  if (error === 'closed') return 'closed';
+  if (error === 'busy' || error === 'server') return 'network';
+  return 'rejected';
+}
+
 /**
- * Sends one RSVP. The body goes as text/plain on purpose: Apps Script can't
- * answer a CORS preflight, and application/json would trigger one.
- * TODO: align the request and response shape with the Apps Script (step B).
+ * Sends one RSVP to the Apps Script web app. The body goes as text/plain on
+ * purpose: Apps Script can't answer a CORS preflight, and application/json
+ * would trigger one.
  */
 export async function submitRsvp(payload: RsvpPayload): Promise<SubmitResult> {
   if (!navigator.onLine) return { ok: false, reason: 'offline' };
@@ -49,8 +57,7 @@ export async function submitRsvp(payload: RsvpPayload): Promise<SubmitResult> {
     });
     const data = (await response.json()) as { ok?: boolean; error?: string };
 
-    if (data.ok) return { ok: true };
-    return { ok: false, reason: data.error === 'closed' ? 'closed' : 'rejected' };
+    return data.ok ? { ok: true } : { ok: false, reason: toFailure(data.error) };
   } catch {
     return { ok: false, reason: 'network' };
   }
