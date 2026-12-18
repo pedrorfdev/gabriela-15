@@ -25,6 +25,7 @@ export interface GalleryPhoto {
   width: number;
   height: number;
   alt: string;
+  layout: 'featured' | 'wide' | 'regular';
 }
 
 /** Slides inside the entrance ticket stub. */
@@ -38,5 +39,39 @@ export const heroPhotos: HeroPhoto[] = [
 
 /** Fixed, curated photos of the gallery section. */
 export const galleryPhotos: GalleryPhoto[] = [
-  
+  {
+    src: ensaio2.src,
+    width: ensaio2.width,
+    height: ensaio2.height,
+    alt: 'Gabriela posa em frente ao escudo do Grêmio no estádio',
+    layout: 'featured',
+  },
+  {
+    src: ensaio1.src,
+    width: ensaio1.width,
+    height: ensaio1.height,
+    alt: 'Gabriela no ensaio com a camisa do Grêmio',
+    layout: 'regular',
+  },
+  {
+    src: ensaio3.src,
+    width: ensaio3.width,
+    height: ensaio3.height,
+    alt: 'Gabriela com faixa de aniversário nas arquibancadas',
+    layout: 'regular',
+  },
+  {
+    src: ensaio4.src,
+    width: ensaio4.width,
+    height: ensaio4.height,
+    alt: 'Gabriela posando de perfil nas arquibancadas',
+    layout: 'wide',
+  },
+  {
+    src: ensaio5.src,
+    width: ensaio5.width,
+    height: ensaio5.height,
+    alt: 'Gabriela sentada diante do campo no estádio',
+    layout: 'regular',
+  },
 ];

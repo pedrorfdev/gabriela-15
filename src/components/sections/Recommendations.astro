@@ -22,12 +22,14 @@ const isPhoto = (image?: string) => Boolean(image && /^(\/|https?:)/.test(image)
               <li data-reveal data-from={index % 2 === 0 ? 'left' : 'right'} class="reveal">
                 <article class="flex flex-col gap-4 rounded-card p-4 transition-colors hover:bg-brand/5 sm:flex-row sm:items-center sm:gap-6">
                   {isPhoto(item.image) ? (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      loading="lazy"
-                      class="h-44 w-full flex-none rounded-tile object-cover sm:size-36"
-                    />
+                    <div class="h-44 w-full flex-none overflow-hidden rounded-tile sm:size-36">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        loading="lazy"
+                        class={`size-full object-cover ${item.imageZoom ? 'scale-[1.4]' : ''}`}
+                      />
+                    </div>
                   ) : (
                     <div
                       aria-hidden="true"

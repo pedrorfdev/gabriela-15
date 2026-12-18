@@ -1,3 +1,5 @@
+import hotelPhoto from '@/assets/photos/hotel1.jpg';
+
 export interface Recommendation {
   id: string;
   category: 'lodging' | 'beauty';
@@ -6,6 +8,7 @@ export interface Recommendation {
   description: string;
   mapsUrl: string;
   image?: string;
+  imageZoom?: boolean;
 }
 
 export interface SeedMessage {
@@ -47,7 +50,7 @@ export const eventConfig = {
 
   dressCode: {
     title: 'Traje',
-    description: 'Esporte fino',
+    description: 'Social',
   },
   hashtag: '#XVGabiPeiche',
   instagram: {
@@ -69,8 +72,9 @@ export const recommendations: Recommendation[] = [
     categoryLabel: 'Hospedagem',
     name: 'Hotel Don Manuel',
     description: 'Av. Cel Sabino, 999 - Bairro Lagoa Rosário do Sul - contato: (55) 9 9951 9499',
-    mapsUrl: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.6343076120006!2d-54.93650882345434!3d-30.24750327482187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9500e5000a606d25%3A0x1f097d99744f7f25!2sHotel%20Don%20Manuel!5e0!3m2!1spt-BR!2sbr!4v1797377272149!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
-    image: '#D9A3B8',
+    mapsUrl: 'https://maps.app.goo.gl/2rB7cBRBY1pjSbmX8',
+    image: hotelPhoto.src,
+    imageZoom: true,
   },
   {
     id: 'salon-1',
