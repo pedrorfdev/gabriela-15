@@ -28,8 +28,8 @@ export const eventConfig = {
   person: { name: 'Gabriela', age: 15 },
 
   date: {
-    iso: '2027-02-15T20:00:00-03:00',
-    displayDate: '15 de fevereiro de 2027',
+    iso: '2027-02-20T20:00:00-03:00',
+    displayDate: '20 de fevereiro de 2027',
     displayTime: '20h00',
   },
 
@@ -51,10 +51,10 @@ export const eventConfig = {
   },
   hashtag: '#XVGabiPeiche',
   instagram: {
-    handle: '@TODO',
+    handle: 'https://www.instagram.com/xvgabipeiche?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==',
   },
 
-  credit: 'feito com carinho pelo irmão da aniversariante',
+  credit: 'feito com carinho por',
 
   studio: {
     name: 'Ferreira.studio',
@@ -67,9 +67,9 @@ export const recommendations: Recommendation[] = [
     id: 'hotel-1',
     category: 'lodging',
     categoryLabel: 'Hospedagem',
-    name: 'TODO: real hotel name',
-    description: 'Conforto e praticidade perto do salão.',
-    mapsUrl: '',
+    name: 'Hotel Don Manuel',
+    description: 'Av. Cel Sabino, 999 - Bairro Lagoa Rosário do Sul - contato: (55) 9 9951 9499',
+    mapsUrl: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3446.6343076120006!2d-54.93650882345434!3d-30.24750327482187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9500e5000a606d25%3A0x1f097d99744f7f25!2sHotel%20Don%20Manuel!5e0!3m2!1spt-BR!2sbr!4v1797377272149!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>',
     image: '#D9A3B8',
   },
   {

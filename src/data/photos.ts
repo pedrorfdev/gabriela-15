@@ -9,6 +9,11 @@
 // ============================================================
 
 import type { ImageMetadata } from 'astro';
+import ensaio1 from '@/assets/photos/ensaio1.jpeg';
+import ensaio2 from '@/assets/photos/ensaio2.jpeg';
+import ensaio3 from '@/assets/photos/ensaio3.jpeg';
+import ensaio4 from '@/assets/photos/ensaio4.jpeg';
+import ensaio5 from '@/assets/photos/ensaio5.jpeg';
 
 export interface HeroPhoto {
   image: ImageMetadata;
@@ -22,10 +27,16 @@ export interface GalleryPhoto {
   alt: string;
 }
 
-/** Slides inside the entrance ticket stub. Empty: the stub shows the soft pink gradient. */
-// TODO: add the photo shoot pictures that slide inside the entrance ticket.
-export const heroPhotos: HeroPhoto[] = [];
+/** Slides inside the entrance ticket stub. */
+export const heroPhotos: HeroPhoto[] = [
+  { image: ensaio1, alt: 'Foto do ensaio de 15 anos 1' },
+  { image: ensaio2, alt: 'Foto do ensaio de 15 anos 2' },
+  { image: ensaio3, alt: 'Foto do ensaio de 15 anos 3' },
+  { image: ensaio4, alt: 'Foto do ensaio de 15 anos 4' },
+  { image: ensaio5, alt: 'Foto do ensaio de 15 anos 5' },
+];
 
 /** Fixed, curated photos of the gallery section. */
-// TODO: add the photo shoot pictures for the gallery.
-export const galleryPhotos: GalleryPhoto[] = [];
+export const galleryPhotos: GalleryPhoto[] = [
+  
+];
