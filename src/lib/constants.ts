@@ -1,5 +1,6 @@
 export const STORAGE_KEYS = {
   gateUnlocked: 'gabriela15:unlocked',
+  palette: 'gabriela15:palette',
 } as const;
 
 /** Fired on window when the visitor passes the gate, so non-React code can react. */

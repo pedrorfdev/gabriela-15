@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { motion } from 'motion/react';
-import { IconMoon, IconSun, IconX } from '@tabler/icons-react';
+import { IconMoon, IconPalette, IconSun, IconX } from '@tabler/icons-react';
 import Seal from '@/components/ui/Seal';
 import { eventConfig, navLinks } from '@/data/event';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { usePalette } from '@/hooks/usePalette';
 import { useTheme } from '@/hooks/useTheme';
 import { slideFromRight } from '@/lib/motion';
 
@@ -21,7 +22,9 @@ export default function DrawerPanel({ onClose }: DrawerPanelProps) {
 
   const time = useCountdown(eventConfig.date.iso);
   const { theme, toggleTheme } = useTheme();
+  const { palette, togglePalette } = usePalette();
   const themeLabel = theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+  const paletteLabel = palette === 'blue' ? 'Mudar para paleta rosa' : 'Mudar para paleta azul';
 
   return (
     <motion.aside
@@ -39,6 +42,15 @@ export default function DrawerPanel({ onClose }: DrawerPanelProps) {
       <div className="flex items-start justify-between">
         <Seal className="size-14" />
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={togglePalette}
+            aria-label={paletteLabel}
+            aria-pressed={palette === 'blue'}
+            className={ICON_BUTTON}
+          >
+            <IconPalette size={18} />
+          </button>
           <button type="button" onClick={toggleTheme} aria-label={themeLabel} className={ICON_BUTTON}>
             {theme === 'dark' ? <IconSun size={18} /> : <IconMoon size={18} />}
           </button>

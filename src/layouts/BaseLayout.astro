@@ -45,7 +45,10 @@ const {
       href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Jost:wght@400;500&display=swap"
     />
 
-    <script is:inline define:vars={{ gateKey: STORAGE_KEYS.gateUnlocked }}>
+    <script
+      is:inline
+      define:vars={{ gateKey: STORAGE_KEYS.gateUnlocked, paletteKey: STORAGE_KEYS.palette }}
+    >
       // Runs before first paint: resolves the theme (manual choice first, then
       // the system setting) and tells CSS whether the gate was already passed.
       (function () {
@@ -66,6 +69,7 @@ const {
         }
 
         applyTheme();
+        root.dataset.palette = read(paletteKey) === 'blue' ? 'blue' : 'pink';
         media.addEventListener('change', applyTheme);
         root.dataset.unlocked = String(read(gateKey) === 'true');
       })();

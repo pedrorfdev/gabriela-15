@@ -47,6 +47,40 @@
   --c-border-strong: rgb(255 255 255 / 0.2);
 }
 
+:root[data-palette='blue'] {
+  --c-bg: #f7faff;
+  --c-surface: #ffffff;
+  --c-band: #deebf8;
+  --c-ink: #1b2b3b;
+  --c-muted: #52677b;
+  --c-line: #8da6bf;
+  --c-brand: #3478b8;
+  --c-accent: #245f96;
+  --c-action: #245f96;
+  --c-on-action: #ffffff;
+  --c-soft: #78a9d6;
+  --c-border: rgb(24 52 78 / 0.1);
+  --c-border-strong: rgb(24 52 78 / 0.2);
+}
+
+:root.dark[data-palette='blue'] {
+  color-scheme: dark;
+
+  --c-bg: #111b26;
+  --c-surface: #192735;
+  --c-band: #22384c;
+  --c-ink: #edf5fc;
+  --c-muted: #b1c2d2;
+  --c-line: #68839c;
+  --c-brand: #81b9ea;
+  --c-accent: #91c8f5;
+  --c-action: #3479b4;
+  --c-on-action: #ffffff;
+  --c-soft: #3e719e;
+  --c-border: rgb(255 255 255 / 0.1);
+  --c-border-strong: rgb(255 255 255 / 0.2);
+}
+
 @theme inline {
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
